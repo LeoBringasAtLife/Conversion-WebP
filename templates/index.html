@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convertidor WebP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">UTILIDAD WEB</p>
+      <h1>Optimiza tus imágenes a .WebP</h1>
+      <p class="subtitle">Arrastra una o varias imágenes. Comprime con calidad inteligente conservando transparencia, limpiando metadatos y ahorrando ancho de banda.</p>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <label for="qualitySlider" class="quality-label">
+          Calidad de compresión WebP:
+        </label>
+        <div class="slider-container">
+          <span>Menor peso</span>
+          <input type="range" id="qualitySlider" min="1" max="100" value="85">
+          <span>Alta calidad</span>
+          <span class="quality-value" id="qualityValue">85%</span>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Subir imágenes">
+        <p class="dropzone-title">Suelta tus imágenes aquí</p>
+        <p class="dropzone-text">o haz clic para seleccionar archivos (Soporta múltiples archivos)</p>
+        <p class="dropzone-small">Formatos permitidos: PNG, JPG, JPEG, BMP, TIFF, GIF, WEBP</p>
+      </div>
+
+      <form id="convertForm" class="actions" action="/convert" method="post" enctype="multipart/form-data">
+        <input id="fileInput" class="file-input" name="images" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.gif,.webp" multiple />
+        <button type="button" class="pick-btn" onclick="document.getElementById('fileInput').click()">Seleccionar Archivos</button>
+        <button id="convertBtn" class="pick-btn convert-btn" type="submit">Convertir Ahora</button>
+        <a id="downloadBtn" class="download-btn disabled" href="#" download aria-disabled="true">Descargar .WebP</a>
+      </form>
+
+      <div class="status-container">
+        <div id="spinner" class="spinner"></div>
+        <p id="status" class="status" aria-live="polite">Esperando imágenes...</p>
+      </div>
+      <p id="stats" class="stats hidden"></p>
+
+      <div id="result" class="result hidden">
+        <img id="preview" alt="Vista previa (Solo aplicable para 1 imagen)" />
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
+
+
