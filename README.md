@@ -4,6 +4,8 @@ Proyecto en Python para convertir imagenes a `.webp` con dos modos de uso:
 - Web con Flask (drag and drop, conversion individual y por lotes).
 - Script local por carpetas (`entrada/` → `salida_webp/`).
 
+<img src="image/image.png">
+
 ## Estructura
 
 - `app.py`: backend principal (Flask).
