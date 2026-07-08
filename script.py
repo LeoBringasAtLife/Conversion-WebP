@@ -1,17 +1,14 @@
 ﻿from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
-# Límite de seguridad
 Image.MAX_IMAGE_PIXELS = 100_000_000
 
 BASE = Path(__file__).parent
 ENTRADA = BASE / "entrada"
 SALIDA = BASE / "salida_webp"
 
-# Formatos unificados con la aplicación web
 FORMATOS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".gif", ".webp"}
 
-# Calidad por defecto para el script
 CALIDAD = 85
 
 ENTRADA.mkdir(exist_ok=True)
@@ -28,9 +25,7 @@ else:
             with Image.open(ruta) as img:
                 img.verify()
             
-            # Reabrimos para convertir (verify() cierra la instancia segura)
-            with Image.open(ruta) as img:
-                # Conserva transparencia (si la hay) y limpia metadatos EXIF
+            with Image.open(ruta) as img:+
                 img.save(destino, "WEBP", quality=CALIDAD, method=6, exif=b"")
             print(f"Convertido: {ruta.name} → {destino.name}")
             
